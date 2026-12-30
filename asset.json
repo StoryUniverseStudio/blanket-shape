@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
+  "schema": 1,
+  "name": "blanket-shape",
+  "title": "Blanket shape",
+  "description": "A Blender effect that folds or rolls up a flat blanket, or lays it over a horse.",
+  "version": "1.0.0",
+  "type": "effect",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/blanket-shape",
+  "tags": ["bedding", "blanket", "cloth", "effect", "fold", "roll"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {
+        "name": "Blanket shape",
+        "kind": "node_group",
+        "file": "Blanket shape.blend",
+        "settings": [
+          {
+            "name": "Shape",
+            "type": "choice",
+            "default": "Folded",
+            "choices": ["Folded", "Rolled", "Over a horse", "One layer, over a horse"],
+            "description": "Folded three times, folded once and rolled up, folded twice and laid over a horse, or one layer over a horse"
+          },
+          {
+            "name": "Thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.003,
+            "min": 0.0002,
+            "max": 0.02,
+            "description": "The same as the sheet"
+          },
+          {
+            "name": "Looseness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0045,
+            "min": 0.0005,
+            "max": 0.03,
+            "description": "Air between the layers"
+          },
+          {
+            "name": "Tie place",
+            "type": "number",
+            "unit": "m",
+            "default": 0.19,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "From the middle of the roll to each tie"
+          },
+          {
+            "name": "Tie squeeze",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.16,
+            "min": 0.0,
+            "max": 0.6,
+            "description": "How far the ties pull in the roll"
+          },
+          {
+            "name": "Untidy",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How uneven the layers and edges are"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "Different unevenness for each number"}
+        ]
+      }
+    ]
+  }
+}
